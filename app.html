@@ -1,20 +1,18 @@
 <!DOCTYPE html><html lang="ar" dir="rtl"><head><script>
 window.__TK=(function(){var k='';try{k=new URLSearchParams(location.search).get('k')||''}catch(e){}return /^[A-Za-z0-9-]{20,100}$/.test(k)?k:''})();
 var __API='https://script.google.com/macros/s/AKfycbwGhuKj4VRsTERimsQ6tmjLgoPOpNZl-y6aehfGJaEjsX3vckS4hU-RcJIamZaDgIiC/exec';
-var __QR=0,__QP={};
-window.addEventListener('message',function(ev){var d=ev.data;if(d&&typeof d==='object'&&d.qrpc){var p=__QP[d.qrpc];if(p){delete __QP[d.qrpc];if(d.err!=null)p.rej(new Error(String(d.err)));else p.res(d.res);}}});
+var __QR=0,__QP={},__BR=null,__BRok=false,__BQ=[];
+function __mkbr(){if(__BR)return;__BR=document.createElement('iframe');__BR.style.display='none';__BR.setAttribute('aria-hidden','true');__BR.src=__API+'?b=1';(document.body||document.documentElement).appendChild(__BR);}
+if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',__mkbr);}else{__mkbr();}
+window.addEventListener('message',function(ev){var d=ev.data;if(!d||typeof d!=='object')return;
+if(d.qbridge==='ready'){__BRok=true;var q=__BQ;__BQ=[];for(var i=0;i<q.length;i++){try{__BR.contentWindow.postMessage(q[i],'*')}catch(e){}}return;}
+if(d.qrpc){if(__BR&&ev.source!==__BR.contentWindow)return;var p=__QP[d.qrpc];if(p){delete __QP[d.qrpc];if(d.err!=null)p.rej(new Error(String(d.err)));else p.res(d.res);}}});
 function __qcall(fn,args){return new Promise(function(res,rej){
 var id='q'+(++__QR)+'_'+Date.now();
-var ifr=document.createElement('iframe');ifr.style.display='none';ifr.name=id;
-var fm=document.createElement('form');fm.style.display='none';fm.method='POST';fm.action=__API;fm.target=id;
-var inp=document.createElement('input');inp.type='hidden';inp.name='q';
-inp.value=JSON.stringify({id:id,fn:fn,args:args});fm.appendChild(inp);
-document.body.appendChild(ifr);document.body.appendChild(fm);
-var done=false;
-function fin(){if(done)return;done=true;setTimeout(function(){try{ifr.remove()}catch(e){}try{fm.remove()}catch(e){}},50);}
-__QP[id]={res:function(r){fin();res(r)},rej:function(e){fin();rej(e)}};
-setTimeout(function(){if(__QP[id]){delete __QP[id];fin();rej(new Error('timeout'))}},25000);
-fm.submit();
+__QP[id]={res:res,rej:rej};
+var m={qcall:1,id:id,fn:fn,args:args};
+if(__BRok&&__BR){try{__BR.contentWindow.postMessage(m,'*')}catch(e){__BQ.push(m);}}else{__mkbr();__BQ.push(m);}
+setTimeout(function(){if(__QP[id]){delete __QP[id];rej(new Error('timeout'));}},25000);
 })}
 function __mkR(sh,fh){var b={withSuccessHandler:function(f){return __mkR(f,fh)},withFailureHandler:function(f){return __mkR(sh,f)}};
 return new Proxy(b,{get:function(t,k){if(k in t)return t[k];if(typeof k!=='string')return undefined;return function(){var a=[].slice.call(arguments);var p=__qcall(k,a);p.then(function(r){if(sh)sh(r)},function(e){if(fh)fh(e)});return p}}})}
