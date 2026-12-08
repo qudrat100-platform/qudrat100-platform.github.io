@@ -87,7 +87,7 @@ body{font-family:Tajawal,Cairo,Tahoma,"Segoe UI",Arial,sans-serif}
 .top{background:#fff;border-radius:18px;padding:8px 10px;box-shadow:0 4px 14px #0002;margin-bottom:10px}
 .qc{border-radius:20px;border-top:3px solid #e9c46a;padding:8px}
 .qc img{width:100%;max-height:none}
-.dock{position:sticky;bottom:0;padding:10px 0 4px;background:linear-gradient(180deg,#f1f5f400,#f1f5f4 14px)}
+.dock{flex:none;padding:10px 0 4px}.qzw{display:flex;flex-direction:column;height:calc(100vh - 54px);height:calc(100dvh - 54px);overflow:hidden}.qzw .hb,.qzw .top{flex:none}.qzm{flex:1;min-height:0;overflow:auto;-webkit-overflow-scrolling:touch;padding-bottom:6px}@media (max-width:640px){.qzw .qt{font-size:18px;line-height:1.7;padding:4px 6px}.qzw .qc{margin-bottom:8px}.qzw .op{min-height:58px;font-size:20px;padding:10px 12px;border-radius:16px}.qzw .op .lt{width:34px;height:34px}.qzw .top{padding:6px 8px;margin-bottom:8px}.qzw .hb{margin:-14px -14px 8px;padding:8px 12px 8px}.qzw .btn{padding:12px;font-size:16px;margin-top:8px}.qzw .dock{padding:6px 0 2px}}body:has(.qzw) #hmb{display:none!important}
 .opts{gap:12px}
 .op{min-height:68px;font-size:24px;border-radius:20px;border:3px solid #dbe5e3;transition:transform .12s,background .15s,border-color .15s;box-shadow:0 3px 10px #0f172a14}
 .op .lt{width:46px;height:46px;font-size:24px}
@@ -252,7 +252,7 @@ function bookView(b){vc();
 function note(m){var d=document.createElement('div');d.style.cssText='position:fixed;left:12px;right:12px;top:12px;z-index:120;background:#0f172a;color:#fff;padding:12px 14px;border-radius:12px;font-size:15px;text-align:center;box-shadow:0 4px 16px #0006';d.textContent=m;document.body.appendChild(d);setTimeout(function(){if(d.parentNode)d.parentNode.removeChild(d)},4000)}
 function skey(){return 'qtp_'+((S.acc&&S.acc.email)||'')}
 var SP={},SM={},SPt=0,SPo=null;function srvFlush(){if(SPt){clearTimeout(SPt);SPt=0}if(!S.tok)return;var o=SPo;try{google.script.run.withFailureHandler(function(){}).api_prog_save(S.tok,o?JSON.stringify(o):'')}catch(e){}}function srvSave(o,now){SPo=o;if(now){srvFlush();return}if(!SPt)SPt=setTimeout(srvFlush,8000)}
-var CV=59;function exitSave(cb){var d=0;function go(){if(d)return;d=1;cb()}try{sv();if(SPt){clearTimeout(SPt);SPt=0}var o=SPo;if(!S.tok||!o){go();return}setTimeout(go,4000);google.script.run.withSuccessHandler(go).withFailureHandler(go).api_prog_save(S.tok,JSON.stringify(o))}catch(e){go()}}
+var CV=65;function exitSave(cb){var d=0;function go(){if(d)return;d=1;cb()}try{sv();if(SPt){clearTimeout(SPt);SPt=0}var o=SPo;if(!S.tok||!o){go();return}setTimeout(go,4000);google.script.run.withSuccessHandler(go).withFailureHandler(go).api_prog_save(S.tok,JSON.stringify(o))}catch(e){go()}}
 function pk(x){var m={};try{if(x&&x.m&&typeof x.m=='object'){for(var k in x.m)m[k]=x.m[k]}else if(x&&x.id){m[x.id]=x}}catch(e){}return m}
 function allSv(){var m={},r={};try{r=pk(JSON.parse(localStorage.getItem(skey())||'null'))}catch(e){}[SM,r,SP].forEach(function(src){for(var k in src){var o=src[k];if(!o||!o.id||Date.now()-o.ts>30*86400000)continue;if(!m[k]||o.ts>m[k].ts)m[k]=o}});return m}
 function sv(now){try{if(!Q||!Q.id)return;var left=Q.locked?0:Math.max(0,S.timer-(Date.now()-Q.qt)/1000);var o={id:Q.id,bn:(Q.b&&Q.b.name)||Q.b||'',i:Q.i,ans:Q.ans,sec:Q.sec,left:left,tmr:S.timer,nonce:Q.nonce,ts:Date.now()};SM[Q.id]=o;var w={v:2,m:allSv()};srvSave(w,now);localStorage.setItem(skey(),JSON.stringify(w))}catch(e){}}
@@ -277,11 +277,11 @@ function showQ(rs){
   lzNeed(Q.i+1);Q.locked=false;Q.sel=null;Q.left=S.timer;Q.qt=Date.now();
   var small=q.c.every(function(c){return /^(أ|ب|ج|د|ه|هـ|ا|[A-Ea-e])[.)]?$/.test(String(c).trim())});
   var g=q.i&&small&&q.c.length<=4;
-  var h='<div class="hb sm"><div class="hr"><img class="lg" src="'+IM1+'"><div class="hn"><b>أحمد صلاح محمد</b><small>رئيس الإشراف التربوي</small></div><img class="me" src="'+IMP+'"><img class="lg" src="'+IM2+'"></div></div>'+'<div class="top"><button class="x" id="ex">✕</button><div class="bar"><i style="width:'+(Q.i/n*100)+'%"></i></div><b>'+ar(Q.i+1)+'/'+ar(n)+'</b>'+
+  var h='<div class="qzw"><div class="hb sm"><div class="hr"><img class="lg" src="'+IM1+'"><div class="hn"><b>أحمد صلاح محمد</b><small>رئيس الإشراف التربوي</small></div><img class="me" src="'+IMP+'"><img class="lg" src="'+IM2+'"></div></div>'+'<div class="top"><button class="x" id="ex">✕</button><div class="bar"><i style="width:'+(Q.i/n*100)+'%"></i></div><b>'+ar(Q.i+1)+'/'+ar(n)+'</b>'+
   '<div class="tm" id="tm"><svg width="54" height="54"><circle cx="27" cy="27" r="23" fill="none" stroke="#dbe5e3" stroke-width="5"/><circle id="rg" cx="27" cy="27" r="23" fill="none" stroke="#2f9e6b" stroke-width="5" stroke-linecap="round" stroke-dasharray="144.5" stroke-dashoffset="0"/></svg><b id="tn">'+ar(S.timer)+'</b></div></div>';
-  h+='<div class="qc">'+(q.t?'<div class="qt">'+esc(q.t)+'</div>':'')+(q.i?'<img src="'+q.i+'">':'')+'</div>';
+  h+='<div class="qzm"><div class="qc">'+(q.t?'<div class="qt">'+esc(q.t)+'</div>':'')+(q.i?'<img src="'+q.i+'">':'')+'</div></div>';
   h+='<div class="dock"><div class="opts'+(g?' g':'')+'">'+q.c.map(function(c,k){return '<button class="op" data-k="'+k+'"><span class="lt">'+LT[k]+'</span>'+(small&&q.i?'':'<span style="flex:1">'+esc(c)+'</span>')+'</button>'}).join('')+'</div>';
-  h+='<div class="fb" id="fb"></div><button class="btn" id="nx" disabled>اختر إجابتك</button></div>';
+  h+='<div class="fb" id="fb"></div><button class="btn" id="nx" disabled>اختر إجابتك</button></div></div>';
   A.innerHTML=h;window.scrollTo(0,0);
   A.querySelectorAll('.op').forEach(function(o){o.onclick=function(){pick(+o.dataset.k)}});
   document.getElementById('ex').onclick=function(){ask('الخروج من الاختبار؟ يُحفظ تقدمك وتكمل لاحقا من ~الاختبارات غير المكتملة~.'.replace(/~/g,String.fromCharCode(34)),function(){clearInterval(TI);loading('جاري حفظ تقدمك...');exitSave(function(){home()})})};
