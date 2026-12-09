@@ -342,7 +342,7 @@ function rvwStart(qz,ans,im,list,back){window.RV={qz:qz,ans:ans,im:im||{},list:(
 function finish(){
   clearTimeout(Q.at);loading('جاري حساب النتيجة وحفظها...');
   var p={tok:S.tok,quizId:Q.id,answers:Q.ans,times:Q.sec,nonce:Q.nonce};
-  run('api_submit',p).then(function(r){var R=JSON.parse(r);clrSv();S.me.attempts=(S.me.attempts||[]).concat([{t:Q.id,s:R.score,n:R.total,p:R.pct,b:Q.book}]);S.me.level=R.level;S.me.avg=R.avg;S.me.count=R.count;result(R);run('api_catalog',S.tok).then(function(c){S.cat=JSON.parse(c)}).catch(function(){});if(R.pass)note('🎉 ١٠٠٪! فُتح الاختبار التالي')}).catch(function(){A.innerHTML='<div class="card center"><p>تعذر حفظ النتيجة، تأكد من الاتصال.</p><button class="btn" id="rt">إعادة المحاولة</button></div>';document.getElementById('rt').onclick=finish});
+  run('api_submit',p).then(function(r){var R=JSON.parse(r);clrSv();S.me.attempts=(S.me.attempts||[]).concat([{t:Q.title,d:Date.now(),s:R.score,n:R.total,p:R.pct,b:Q.book}]);S.me.level=R.level;S.me.avg=R.avg;S.me.count=R.count;result(R);run('api_catalog',S.tok).then(function(c){S.cat=JSON.parse(c)}).catch(function(){});if(R.pass)note('🎉 ١٠٠٪! فُتح الاختبار التالي')}).catch(function(){A.innerHTML='<div class="card center"><p>تعذر حفظ النتيجة، تأكد من الاتصال.</p><button class="btn" id="rt">إعادة المحاولة</button></div>';document.getElementById('rt').onclick=finish});
 }
 function waNum(g){var d=String(g||'').replace(/\D/g,'');if(/^05\d{8}$/.test(d))return '966'+d.slice(1);if(/^5\d{8}$/.test(d))return '966'+d;return d}
 function result(R){
